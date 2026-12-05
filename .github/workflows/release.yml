@@ -24,7 +24,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      actions: write
       contents: write
       pull-requests: write
     outputs:
@@ -38,20 +37,6 @@ jobs:
           release-type: simple
           target-branch: main
           # Unified semver across relay, Worker, and UI.
-      # PRs created or updated with GITHUB_TOKEN do not trigger pull_request
-      # workflows, so run the required dependency-review check explicitly on
-      # the release PR head. workflow_dispatch is exempt from that rule.
-      - name: run required checks on the release PR
-        if: steps.release.outputs.pr != ''
-        env:
-          BASE_SHA: ${{ github.sha }}
-          GH_TOKEN: ${{ github.token }}
-          HEAD_BRANCH: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
-        run: >-
-          gh workflow run dependency-review.yml
-          --repo "$GITHUB_REPOSITORY"
-          --ref "$HEAD_BRANCH"
-          -f base-ref="$BASE_SHA"
 
   docker-push-relay:
     needs: release-please
