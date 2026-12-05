@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.8](https://github.com/alexlmiller/cf-mail-relay/compare/v1.1.7...v1.1.8) (2026-12-05)
+
+
+### Bug Fixes
+
+* **ci:** invoke Worker deploy script explicitly ([d3d064a](https://github.com/alexlmiller/cf-mail-relay/commit/d3d064a637f20a23f1258495b84a5f2378de19c8))
+* **ci:** make production Worker deployable from checkout ([4841fbe](https://github.com/alexlmiller/cf-mail-relay/commit/4841fbe2dc39c4d21fbdb1276432c74bdfb67b8b))
+
 ## [1.1.7](https://github.com/alexlmiller/cf-mail-relay/compare/v1.1.6...v1.1.7) (2026-12-05)
 
 
