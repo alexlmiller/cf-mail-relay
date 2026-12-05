@@ -18,6 +18,18 @@ Release PRs and tags come from `main` only. Keep substantive work in
 When syncing `dev` to `main`, prefer a rebase merge for a single-commit sync PR.
 If it is squash merged, realign `dev` to `main` before more work.
 
+## Release PR checks
+
+Release-please updates its PR with `GITHUB_TOKEN`, which does not trigger
+`pull_request` workflows. `release.yml` therefore dispatches the required
+`dependency-review` check on the release branch after each update. If the
+check is missing, rerun it against the PR's base commit:
+
+```sh
+gh workflow run dependency-review.yml --ref release-please--branches--main \
+  -f base-ref="$(git rev-parse origin/main)"
+```
+
 ## Release recovery
 
 The release workflow publishes immutable `linux/amd64` and `linux/arm64` relay
