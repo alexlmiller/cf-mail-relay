@@ -135,7 +135,7 @@ the environment if a separate deployment approval is wanted.
 
 For Cloudflare Workers Builds, use repository root, build command
 `pnpm install --frozen-lockfile && pnpm --dir ui build`, and deploy command
-`pnpm --dir worker exec wrangler d1 migrations apply cf-mail-relay --remote && pnpm --dir worker deploy`.
+`pnpm --dir worker exec wrangler d1 migrations apply cf-mail-relay --remote && pnpm --dir worker run deploy`.
 Both paths consume the tracked config; neither needs files from the infra repo.
 
 ## Migrations and recovery
