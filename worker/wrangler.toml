@@ -1,0 +1,64 @@
+# Production configuration for relay.alexmiller.net. Non-secret IDs only.
+# Runtime credentials remain Cloudflare Worker secrets.
+
+name = "cf-mail-relay-worker"
+account_id = "fa774a1ed55e467890d48394f4409bdd"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Production custom hostname on the Cloudflare-managed zone.
+routes = [
+  { pattern = "relay.alexmiller.net", custom_domain = true },
+]
+
+# Worker schema version that the code expects to find in D1's settings table.
+# Mismatch -> Worker boots with /healthz returning 500 + schema_version_mismatch.
+[vars]
+REQUIRED_D1_SCHEMA_VERSION = "6"
+ACCESS_TEAM_DOMAIN = "milfred.cloudflareaccess.com"
+ACCESS_AUDIENCE = "c3677ff4674de1e938505070192db1c114759c4aea0b94ba9c08f87f7776c782"
+CF_ACCOUNT_ID = "fa774a1ed55e467890d48394f4409bdd"
+RELAY_HMAC_KEY_ID = "rel_01"
+# Optional: only set when the admin UI is served from a different origin than
+# the Worker (the default single-origin setup leaves this unset; the Worker
+# defaults the trusted Origin to its own URL).
+# ADMIN_CORS_ORIGIN = "https://admin.example.com"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+# Admin UI is served same-origin via Workers Static Assets. `pnpm --filter ui
+# build` writes the bundle into ./public/ which is uploaded with the Worker.
+# Workers Static Assets handles GET/HEAD for matched files; the Worker's
+# fetch handler runs first (run_worker_first) so /admin/api/*, /self/api/*,
+# /relay/*, /send, /healthz, /bootstrap/admin are exclusively the Worker's,
+# and unknown GETs fall through to /index.html via single-page-application
+# routing for hash-route deep links.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "D1_MAIN"
+database_name = "cf-mail-relay"
+database_id = "9376f465-b329-4111-9c21-cebf87a290ae"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "KV_HOT"
+id = "413b76a7739f427d851ca5e183cee48e"
+
+# Secrets are set via `wrangler secret put <NAME>`, not in this file:
+#   CF_API_TOKEN
+#   CREDENTIAL_PEPPER
+#   METADATA_PEPPER
+#   RELAY_HMAC_SECRET_CURRENT
+#   RELAY_HMAC_SECRET_PREVIOUS  (optional, during rotation)
+#   BOOTSTRAP_SETUP_TOKEN       (optional, manual recovery bootstrap only)

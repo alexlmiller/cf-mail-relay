@@ -33,6 +33,7 @@ worker/public/
 !.dev.vars.example
 wrangler.toml
 !wrangler.toml.example
+!/worker/wrangler.toml
 
 # OpenTofu
 **/.terraform/

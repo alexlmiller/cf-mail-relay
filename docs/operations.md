@@ -118,6 +118,26 @@ absent:
 pnpm --dir worker exec wrangler secret delete BOOTSTRAP_SETUP_TOKEN
 ```
 
+## Production Worker deployment
+
+`worker/wrangler.toml` is the tracked configuration for `relay.alexmiller.net`.
+The **Deploy production Worker** workflow is manual and accepts only `main`.
+It tests, builds the same-origin UI, validates the bundle, applies D1 migrations,
+deploys the Worker and assets, and checks `/healthz`. It does not deploy the
+SMTP relay container or change Access policies.
+
+Configure `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment (or repo
+secrets) with deployment access to Workers, D1, KV, and the custom-domain zone.
+This is separate from the narrowly scoped `CF_API_TOKEN` runtime Worker secret.
+Existing Worker secrets must already be provisioned; deployment preserves them.
+Review pending migrations before dispatching. Configure required reviewers on
+the environment if a separate deployment approval is wanted.
+
+For Cloudflare Workers Builds, use repository root, build command
+`pnpm install --frozen-lockfile && pnpm --dir ui build`, and deploy command
+`pnpm --dir worker exec wrangler d1 migrations apply cf-mail-relay --remote && pnpm --dir worker deploy`.
+Both paths consume the tracked config; neither needs files from the infra repo.
+
 ## Migrations and recovery
 
 Apply all pending migrations before deploying newer Worker code:
