@@ -18,6 +18,20 @@ Release PRs and tags come from `main` only. Keep substantive work in
 When syncing `dev` to `main`, prefer a rebase merge for a single-commit sync PR.
 If it is squash merged, realign `dev` to `main` before more work.
 
+## Release PR checks
+
+Release-please updates its PR with `GITHUB_TOKEN`. GitHub holds the
+`pull_request` runs that triggers as `action_required`, so the required
+`dependency-review` check stays pending until a maintainer approves the run
+for the current release PR head:
+
+```sh
+run=$(gh run list --workflow dependency-review.yml \
+  --branch release-please--branches--main --status action_required \
+  --limit 1 --json databaseId --jq '.[0].databaseId')
+gh api -X POST "repos/{owner}/{repo}/actions/runs/$run/approve"
+```
+
 ## Release recovery
 
 The release workflow publishes immutable `linux/amd64` and `linux/arm64` relay
