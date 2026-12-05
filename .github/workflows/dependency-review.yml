@@ -2,15 +2,6 @@ name: dependency review
 
 on:
   pull_request:
-  # Release-please opens and updates release PRs with GITHUB_TOKEN, which does
-  # not trigger pull_request workflows. release.yml dispatches this workflow on
-  # the release branch so the required check reports on the PR head commit.
-  workflow_dispatch:
-    inputs:
-      base-ref:
-        description: Base commit SHA to compare against (the PR base)
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -29,6 +20,3 @@ jobs:
       - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
-          # Empty on pull_request, so the action uses the event's base/head.
-          base-ref: ${{ inputs.base-ref }}
-          head-ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || '' }}

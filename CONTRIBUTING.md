@@ -20,14 +20,16 @@ If it is squash merged, realign `dev` to `main` before more work.
 
 ## Release PR checks
 
-Release-please updates its PR with `GITHUB_TOKEN`, which does not trigger
-`pull_request` workflows. `release.yml` therefore dispatches the required
-`dependency-review` check on the release branch after each update. If the
-check is missing, rerun it against the PR's base commit:
+Release-please updates its PR with `GITHUB_TOKEN`. GitHub holds the
+`pull_request` runs that triggers as `action_required`, so the required
+`dependency-review` check stays pending until a maintainer approves the run
+for the current release PR head:
 
 ```sh
-gh workflow run dependency-review.yml --ref release-please--branches--main \
-  -f base-ref="$(git rev-parse origin/main)"
+run=$(gh run list --workflow dependency-review.yml \
+  --branch release-please--branches--main --status action_required \
+  --limit 1 --json databaseId --jq '.[0].databaseId')
+gh api -X POST "repos/{owner}/{repo}/actions/runs/$run/approve"
 ```
 
 ## Release recovery
