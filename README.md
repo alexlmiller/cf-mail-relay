@@ -98,6 +98,10 @@ shorter command.
 
 ### Apply
 
+The tracked `worker/wrangler.toml` targets the maintainer’s production instance.
+For a new installation, add `--force` to the first apply to replace it with
+your account, hostname, and resource IDs. Review that diff before committing.
+
 ```sh
 pnpm run setup --apply \
   --account-id <cloudflare-account-id> \

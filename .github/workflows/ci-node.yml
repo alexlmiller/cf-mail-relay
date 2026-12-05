@@ -12,6 +12,7 @@ on:
       - "ui/**"
       - "worker/**"
       - ".github/workflows/ci-node.yml"
+      - ".github/workflows/deploy-worker.yml"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -26,6 +27,7 @@ on:
       - "ui/**"
       - "worker/**"
       - ".github/workflows/ci-node.yml"
+      - ".github/workflows/deploy-worker.yml"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -57,8 +59,6 @@ jobs:
         run: pnpm typecheck
       - name: build
         run: pnpm build
-      - name: prepare local Wrangler config
-        run: cp worker/wrangler.toml.example worker/wrangler.toml
       - name: apply D1 migrations locally
         run: pnpm --dir worker exec wrangler d1 migrations apply cf-mail-relay --local
       - name: Worker deploy dry-run

@@ -10,8 +10,11 @@ headers. See [the route and trust-boundary reference](../docs/architecture.md).
 
 ## Configuration
 
-Copy `wrangler.toml.example` to the gitignored `wrangler.toml`, or generate it
-with `pnpm run setup`. Required bindings and values are:
+`wrangler.toml` tracks the production deployment at `relay.alexmiller.net`.
+It contains non-secret resource IDs and Access settings; credentials remain
+Worker secrets. For another installation, use `wrangler.toml.example` or
+`pnpm run setup -- --force` and review the resulting configuration before deploying.
+Required bindings and values are:
 
 - `D1_MAIN` and `KV_HOT`
 - `CF_ACCOUNT_ID` and runtime secret `CF_API_TOKEN`
@@ -28,7 +31,6 @@ creates the first admin directly in D1.
 ## Local development
 
 ```sh
-cp worker/wrangler.toml.example worker/wrangler.toml
 pnpm --dir worker exec wrangler d1 migrations apply cf-mail-relay --local
 pnpm --dir worker test
 pnpm --dir worker typecheck
