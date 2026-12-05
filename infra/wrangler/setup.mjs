@@ -150,7 +150,7 @@ export async function runApply(ctx) {
   }
   steps.push({ step: "domains_validated", domains: domainLookups });
 
-  // Secret state is remote state. A gitignored local wrangler.toml says
+  // Secret state is remote state. A local wrangler.toml says
   // nothing about whether this Worker is new, fully configured, or a live
   // deployment opened from a fresh clone. Inspect names only; secret values
   // remain unreadable by design.
