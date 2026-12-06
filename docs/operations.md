@@ -129,8 +129,10 @@ holds the full SHA and run ID (`wrangler deployments status`); the `/healthz`
 `version` and `git_sha` fields are fixed legacy values. It does not deploy the
 SMTP relay container or change Access policies.
 
-Configure `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment (or repo
-secrets) with deployment access to Workers, D1, KV, and the custom-domain zone.
+Configure `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment with
+Workers Scripts Write, D1 Write and Account Settings Read on the account, plus
+Workers Routes Write and Zone Read on the custom-domain zone. KV and DNS access
+are not needed.
 This is separate from the narrowly scoped `CF_API_TOKEN` runtime Worker secret.
 Existing Worker secrets must already be provisioned; deployment preserves them.
 Review pending migrations before dispatching. Configure required reviewers on
