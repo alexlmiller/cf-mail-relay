@@ -123,7 +123,10 @@ pnpm --dir worker exec wrangler secret delete BOOTSTRAP_SETUP_TOKEN
 `worker/wrangler.toml` is the tracked configuration for `relay.alexmiller.net`.
 The **Deploy production Worker** workflow is manual and accepts only `main`.
 It tests, builds the same-origin UI, validates the bundle, applies D1 migrations,
-deploys the Worker and assets, and checks `/healthz`. It does not deploy the
+deploys the Worker and assets, and checks `/healthz`. The Worker version is
+tagged with the first 12 characters of the commit SHA and its deployment message
+holds the full SHA and run ID (`wrangler deployments status`); the `/healthz`
+`version` and `git_sha` fields are fixed legacy values. It does not deploy the
 SMTP relay container or change Access policies.
 
 Configure `CLOUDFLARE_API_TOKEN` in the GitHub `production` environment (or repo

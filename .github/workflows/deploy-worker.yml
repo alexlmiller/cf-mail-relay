@@ -44,6 +44,10 @@ jobs:
       - name: deploy production Worker and UI
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: pnpm --dir worker run deploy
+        run: pnpm --dir worker run deploy --tag "${GITHUB_SHA::12}" --message "main ${GITHUB_SHA} run ${GITHUB_RUN_ID}"
       - name: verify production health
         run: curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 https://relay.alexmiller.net/healthz
+      - name: verify deployed commit
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: pnpm --dir worker exec wrangler deployments status | tee /dev/stderr | grep -F "$GITHUB_SHA"
