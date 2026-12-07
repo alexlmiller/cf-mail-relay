@@ -30,7 +30,7 @@ importers:
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.1)(typescript@5.9.3)
       '@cloudflare/workers-types':
-        specifier: ^5.20261201.1
+        specifier: ^5.20261202.1
         version: 5.20261203.1
       '@emnapi/runtime':
         specifier: 1.11.3
@@ -39,7 +39,7 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
       wrangler:
-        specifier: ^4.170.0
+        specifier: ^4.171.0
         version: 4.171.0(@cloudflare/workers-types@5.20261203.1)(vitest@4.1.12(vite@8.4.0(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
 
   ui:
@@ -65,7 +65,7 @@ importers:
         version: 4.13.23
     devDependencies:
       '@cloudflare/workers-types':
-        specifier: ^5.20261201.1
+        specifier: ^5.20261202.1
         version: 5.20261203.1
       typescript:
         specifier: ^5.9.3
@@ -74,7 +74,7 @@ importers:
         specifier: ^4.1.12
         version: 4.1.12(vite@8.4.0(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
       wrangler:
-        specifier: ^4.170.0
+        specifier: ^4.171.0
         version: 4.171.0(@cloudflare/workers-types@5.20261203.1)(vitest@4.1.12(vite@8.4.0(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)))
 
 packages:
