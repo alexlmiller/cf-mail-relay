@@ -6,8 +6,8 @@ settings:
 
 overrides:
   yaml: ^2.9.1
-  undici@>=7 <7.30.2: 7.30.3
-  undici@>=8 <8.12.4: 8.14.0
+  undici@>=7 <7.30.2: 7.30.5
+  undici@>=8 <8.12.4: 8.14.1
 
 importers:
 
@@ -30,7 +30,7 @@ importers:
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.1)(typescript@5.9.3)
       '@cloudflare/workers-types':
-        specifier: ^5.20261202.1
+        specifier: ^5.20261203.1
         version: 5.20261203.1
       '@emnapi/runtime':
         specifier: 1.11.3
@@ -65,7 +65,7 @@ importers:
         version: 4.13.23
     devDependencies:
       '@cloudflare/workers-types':
-        specifier: ^5.20261202.1
+        specifier: ^5.20261203.1
         version: 5.20261203.1
       typescript:
         specifier: ^5.9.3
@@ -1836,8 +1836,8 @@ packages:
     resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
     engines: {node: '>=20.18.1'}
 
-  undici@8.14.0:
-    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
+  undici@8.14.1:
+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
   unenv@2.0.0-rc.24:
@@ -3905,7 +3905,7 @@ snapshots:
 
   undici@7.30.2: {}
 
-  undici@8.14.0: {}
+  undici@8.14.1: {}
 
   unenv@2.0.0-rc.24:
     dependencies:
@@ -3926,7 +3926,7 @@ snapshots:
       css-tree: 3.2.1
       fnv1a-64: 0.1.2
       std-env: 4.3.0
-      undici: 8.14.0
+      undici: 8.14.1
 
   unist-util-is@6.0.1:
     dependencies:
