@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.9](https://github.com/alexlmiller/cf-mail-relay/compare/v1.1.8...v1.1.9) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** promote validated December 10 mail updates ([#137](https://github.com/alexlmiller/cf-mail-relay/issues/137)) ([4a7079c](https://github.com/alexlmiller/cf-mail-relay/commit/4a7079c8251d2980e68b583966367200ccc546a1))
+
 ## [1.1.8](https://github.com/alexlmiller/cf-mail-relay/compare/v1.1.7...v1.1.8) (2026-12-06)
 
 
