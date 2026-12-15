@@ -23,14 +23,14 @@ importers:
   demo:
     dependencies:
       astro:
-        specifier: ^7.5.0
+        specifier: ^7.5.1
         version: 7.5.1(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
     devDependencies:
       '@astrojs/check':
         specifier: ^0.9.12
         version: 0.9.12(prettier@3.10.2)(typescript@5.9.3)
       '@cloudflare/workers-types':
-        specifier: ^5.20261209.1
+        specifier: ^5.20261210.1
         version: 5.20261210.1
       '@emnapi/runtime':
         specifier: 1.11.3
@@ -45,7 +45,7 @@ importers:
   ui:
     dependencies:
       astro:
-        specifier: ^7.5.0
+        specifier: ^7.5.1
         version: 7.5.1(@types/node@26.6.11)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
     devDependencies:
       '@astrojs/check':
@@ -65,7 +65,7 @@ importers:
         version: 4.13.24
     devDependencies:
       '@cloudflare/workers-types':
-        specifier: ^5.20261209.1
+        specifier: ^5.20261210.1
         version: 5.20261210.1
       typescript:
         specifier: ^5.9.3
