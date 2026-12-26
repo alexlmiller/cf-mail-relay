@@ -32,7 +32,10 @@
     "overrides": {
       "yaml": "^2.9.1",
       "undici@>=7 <7.30.2": "7.30.5",
-      "undici@>=8 <8.12.4": "8.14.1"
+      "undici@>=8 <8.12.4": "8.14.1",
+      "svgo@4.1.0>css-what": "8.1.0",
+      "css-select@6.0.0>css-what": "8.1.0",
+      "css-select@6.0.0>domutils": "4.1.2"
     }
   },
   "devDependencies": {
