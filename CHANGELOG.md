@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.10](https://github.com/alexlmiller/cf-mail-relay/compare/v1.1.9...v1.1.10) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** promote the tested Worker and UI dependency patches ([#154](https://github.com/alexlmiller/cf-mail-relay/issues/154)) ([bdb414c](https://github.com/alexlmiller/cf-mail-relay/commit/bdb414cf8967bc53d7ae11f6afd45ee782143c86))
+
 ## [1.1.9](https://github.com/alexlmiller/cf-mail-relay/compare/v1.1.8...v1.1.9) (2026-12-10)
 
 
