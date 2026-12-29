@@ -8,6 +8,8 @@ Keep production bindings out of the demo and demo bindings, routes and behavior 
 
 ## Development
 
+Read the [product requirements](docs/PRD.md) and [design](docs/DESIGN.md) before changing behavior.
+
 Read the [architecture](docs/architecture.md) and [contribution rules](CONTRIBUTING.md) first. Use `.worktrees/<feature>` for substantive changes, Conventional Commits and `dev` for development. Preserve unrelated changes. Release-please targets protected `main`. Update existing docs when possible.
 
 **Get explicit approval before GitHub pushes, Cloudflare changes, image publication or deployment.** Keep secrets in Worker secrets or ignored local files.
