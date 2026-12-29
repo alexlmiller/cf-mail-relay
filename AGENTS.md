@@ -2,7 +2,7 @@
 
 ## Set up and run
 
-On `dev`, use Node 22.24+ and [pinned pnpm](package.json). Run `pnpm install --frozen-lockfile`, `pnpm demo:build`, then `pnpm --filter @cf-mail-relay/demo preview`. Open the printed URL in a fresh browser profile. Check the [Demo](demo/README.md) badge and confirm `mktg.acme.example` is pending under Domains. Stop with Ctrl-C. Skip provisioning and sending.
+On `dev`, use Node 22.24+ and [pinned pnpm](package.json). Run `pnpm install --frozen-lockfile`, `pnpm demo:build`, then `pnpm --filter @cf-mail-relay/demo preview`. Open the printed URL in a fresh browser profile. Check the [Demo](demo/README.md) badge and confirm `mktg.acme.example` is pending under Domains. Stop a foreground preview with Ctrl-C. If Astro reports a background server, run `pnpm --filter @cf-mail-relay/demo preview stop` from the same checkout. Skip provisioning and sending.
 
 Keep production bindings out of the demo and demo bindings, routes and behavior out of production.
 
