@@ -8,6 +8,13 @@ Sending. Use it with Gmail **Send mail as**, applications, or scripts.
 [Explore the public demo](https://relay-demo.alexmiller.net). It uses the real
 UI with local sample data. It cannot send mail or change Cloudflare resources.
 
+## Try it with an agent
+
+```text
+Read AGENTS.md in https://github.com/alexlmiller/cf-mail-relay first.
+Run the local demo and show me the sample domains. Do not provision Cloudflare or send mail.
+```
+
 ## Why use this relay?
 
 Cloudflare now provides [native authenticated SMTP](https://developers.cloudflare.com/email-service/api/send-emails/smtp/).
