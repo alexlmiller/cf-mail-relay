@@ -1,5 +1,11 @@
 # Agent guidelines
 
+## Set up and run
+
+On `dev`, use Node 22.24 and pinned pnpm. Run `pnpm install --frozen-lockfile`, `pnpm demo:build`, then `pnpm --filter @cf-mail-relay/demo preview`. Open the printed local URL and verify the demo badge. Stop with Ctrl-C. The [demo](demo/README.md) uses mock data. Keep production bindings out of it.
+
+## Development
+
 Read [docs/architecture.md](docs/architecture.md) before substantive work.
 
 ## Repository map
