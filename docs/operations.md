@@ -1,7 +1,6 @@
 # Operations
 
-Day-2 procedures. Setup is in [README.md](../README.md); security boundaries are
-in [architecture.md](architecture.md).
+See [setup](setup.md) and [security boundaries](architecture.md).
 
 ## Rotate secrets
 
