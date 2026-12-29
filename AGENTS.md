@@ -2,7 +2,9 @@
 
 ## Set up and run
 
-On `dev`, use Node 22.24+ and pinned pnpm. Run `pnpm install --frozen-lockfile`, `pnpm demo:build`, then `pnpm --filter @cf-mail-relay/demo preview`. Verify the [mock demo](demo/README.md) badge at the printed URL. Stop with Ctrl-C. Keep production bindings out of the demo and demo bindings, routes and behavior out of production.
+On `dev`, use Node 22.24+ and [pinned pnpm](package.json). Run `pnpm install --frozen-lockfile`, `pnpm demo:build`, then `pnpm --filter @cf-mail-relay/demo preview`. Open the printed URL in a fresh browser profile. Check the [Demo](demo/README.md) badge and confirm `mktg.acme.example` is pending under Domains. Stop with Ctrl-C. Skip provisioning and sending.
+
+Keep production bindings out of the demo and demo bindings, routes and behavior out of production.
 
 ## Development
 

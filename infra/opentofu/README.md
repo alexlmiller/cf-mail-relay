@@ -37,7 +37,7 @@ pnpm run setup --apply \
 
 On a new install without the runtime `CF_API_TOKEN`, setup intentionally stops
 before its final deploy. Set the least-privilege runtime token and rerun the
-same command as described in [the main setup guide](../../README.md#apply).
+same command as described in [the main setup guide](../../docs/setup.md#apply).
 
 Setup finds the named Access app and updates its app and policy. Keep the same
 `24h` session duration and email allowlist if you want both tools to converge.
@@ -49,7 +49,7 @@ The OpenTofu token needs Account D1 Edit, Workers KV Storage Edit, Access Apps
 Edit, and Access Policies Edit. Pass it as `CLOUDFLARE_API_TOKEN`.
 
 The setup token needs additional permissions listed in
-[README.md](../../README.md#install). One token can perform both jobs, but the
+[the setup guide](../../docs/setup.md#install). One token can perform both jobs, but the
 Worker runtime token should remain separate and least-privilege.
 
 ## Validate

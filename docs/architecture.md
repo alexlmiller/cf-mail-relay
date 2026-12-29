@@ -1,7 +1,6 @@
 # Architecture
 
-Contributor reference for the current design. [README.md](../README.md) is the
-adopter setup guide.
+For installation, follow [setup](setup.md).
 
 ## Components
 
