@@ -9,11 +9,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.5.3"
+    "astro": "^7.5.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@cloudflare/workers-types": "^5.20261223.1",
+    "@cloudflare/workers-types": "^5.20261227.1",
     "@emnapi/runtime": "1.11.3",
     "typescript": "^5.9.3",
     "wrangler": "^4.177.0"
